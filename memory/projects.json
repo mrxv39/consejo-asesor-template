@@ -1,0 +1,43 @@
+{
+  "ultima_actualizacion": "2026-01-01",
+  "proyecto_prioritario": "mi-saas",
+  "objetivo_90_dias": "Conseguir 10 clientes pagando para mi-saas",
+  "projects": [
+    {
+      "id": "mi-saas",
+      "nombre": "Mi SaaS de Gestión",
+      "descripcion": "Herramienta SaaS para gestionar inventario de pequeños comercios",
+      "stack": "React + Node.js + PostgreSQL",
+      "estado": "MVP funcional",
+      "mvp_listo": true,
+      "clientes_pagando": 0,
+      "problema_principal": "Tengo el producto pero no sé cómo conseguir los primeros clientes",
+      "precio_actual": "19 EUR/mes",
+      "competidores_conocidos": ["Shopify", "Square", "Loyverse"]
+    },
+    {
+      "id": "app-fitness",
+      "nombre": "FitTrack App",
+      "descripcion": "App móvil para tracking de rutinas de gimnasio con IA",
+      "stack": "React Native + Python",
+      "estado": "En desarrollo (70%)",
+      "mvp_listo": false,
+      "clientes_pagando": 0,
+      "problema_principal": "Llevo 4 meses desarrollando sin haber validado con usuarios reales",
+      "precio_actual": null,
+      "competidores_conocidos": ["Strong", "Hevy", "Fitbod"]
+    },
+    {
+      "id": "consultoria-web",
+      "nombre": "Servicio de Consultoría Web",
+      "descripcion": "Servicio freelance de desarrollo web para PYMEs locales",
+      "stack": "WordPress + custom dev",
+      "estado": "Activo",
+      "mvp_listo": true,
+      "clientes_pagando": 2,
+      "problema_principal": "Cobro poco y no sé escalar más allá de 2-3 clientes simultáneos",
+      "precio_actual": "500 EUR/proyecto",
+      "competidores_conocidos": ["Agencias locales", "Fiverr", "Upwork"]
+    }
+  ]
+}

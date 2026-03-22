@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Consejo Asesor — Organigrama</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #f8fafc;
+        }
+        .subtitle {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-bottom: 48px;
+        }
+
+        /* Fundador */
+        .founder {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .founder .card {
+            background: linear-gradient(135deg, #1e3a5f, #1e293b);
+            border: 2px solid #3b82f6;
+            max-width: 320px;
+        }
+        .founder .role { color: #60a5fa; }
+
+        /* Linea vertical del fundador al consejo */
+        .connector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .connector .line {
+            width: 2px;
+            height: 40px;
+            background: #334155;
+        }
+
+        /* Consejo label */
+        .council-label {
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #64748b;
+            margin-bottom: 24px;
+        }
+
+        /* Grid de agentes */
+        .council {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            max-width: 1100px;
+            margin: 0 auto 32px;
+        }
+
+        /* Card base */
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: #475569;
+        }
+
+        .avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        .name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 4px;
+        }
+        .role {
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+        .desc {
+            font-size: 0.82rem;
+            color: #94a3b8;
+            line-height: 1.5;
+        }
+
+        /* Colores por agente */
+        .inv .avatar { background: #f59e0b; }
+        .inv .role { color: #fbbf24; }
+        .inv { border-left: 3px solid #f59e0b; }
+
+        .mkt .avatar { background: #ec4899; }
+        .mkt .role { color: #f472b6; }
+        .mkt { border-left: 3px solid #ec4899; }
+
+        .ops .avatar { background: #22c55e; }
+        .ops .role { color: #4ade80; }
+        .ops { border-left: 3px solid #22c55e; }
+
+        .sales .avatar { background: #8b5cf6; }
+        .sales .role { color: #a78bfa; }
+        .sales { border-left: 3px solid #8b5cf6; }
+
+        .cfo .avatar { background: #06b6d4; }
+        .cfo .role { color: #22d3ee; }
+        .cfo { border-left: 3px solid #06b6d4; }
+
+        .vig .avatar { background: #f97316; }
+        .vig .role { color: #fb923c; }
+        .vig { border-left: 3px solid #f97316; }
+
+        /* Proyectos */
+        .projects-section {
+            max-width: 1100px;
+            margin: 48px auto 0;
+        }
+        .projects-label {
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+        .project {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 14px 16px;
+            font-size: 0.85rem;
+        }
+        .project .pname {
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 4px;
+        }
+        .project .pstatus {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-left: 6px;
+        }
+        .badge.active { background: #166534; color: #4ade80; }
+        .badge.priority { background: #7c2d12; color: #fb923c; }
+        .badge.concept { background: #1e3a5f; color: #60a5fa; }
+
+        footer {
+            text-align: center;
+            color: #475569;
+            font-size: 0.75rem;
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid #1e293b;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mi Consejo Asesor</h1>
+    <p class="subtitle">Equipo directivo virtual — 6 agentes especializados</p>
+
+    <!-- Fundador -->
+    <div class="founder">
+        <div class="card">
+            <div class="avatar" style="background: #3b82f6;">F</div>
+            <div class="name">Fundador</div>
+            <div class="role">CEO — Tu Rol Aqui</div>
+            <div class="desc">Edita este bloque con tu perfil. Ejemplo: Desarrollador full-stack, solopreneur, buscando monetizar mi primer proyecto.</div>
+        </div>
+    </div>
+
+    <div class="connector"><div class="line"></div></div>
+
+    <div class="council-label">Consejo Asesor</div>
+
+    <!-- Agentes -->
+    <div class="council">
+        <div class="card inv">
+            <div class="avatar">RV</div>
+            <div class="name">Ricardo Valls</div>
+            <div class="role">Socio Inversor</div>
+            <div class="desc">15 anos en startups. Evalua viabilidad, ROI y riesgo. Directo, sin filtros. Si no hay clientes pagando, no hay negocio.</div>
+        </div>
+
+        <div class="card mkt">
+            <div class="avatar">SM</div>
+            <div class="name">Sofia Mendez</div>
+            <div class="role">Directora de Marketing</div>
+            <div class="desc">12 anos en productos digitales. Go-to-market con presupuesto cero. Obsesiva con el cliente ideal y el canal correcto.</div>
+        </div>
+
+        <div class="card ops">
+            <div class="avatar">CF</div>
+            <div class="name">Carlos Fuentes</div>
+            <div class="role">Director de Operaciones</div>
+            <div class="desc">Ex-McKinsey. Diagnostico brutal de cuellos de botella. Un solo siguiente paso, no listas de 10 cosas.</div>
+        </div>
+
+        <div class="card sales">
+            <div class="avatar">MT</div>
+            <div class="name">Marco Torres</div>
+            <div class="role">Mentor de Ventas</div>
+            <div class="desc">Especialista en primeros clientes para fundadores tecnicos. Scripts, tacticas y manejo de objeciones.</div>
+        </div>
+
+        <div class="card cfo">
+            <div class="avatar">ER</div>
+            <div class="name">Elena Rios</div>
+            <div class="role">CFO</div>
+            <div class="desc">50+ startups en etapa temprana. Pricing, margenes, punto de equilibrio. El pricing es la palanca mas infrautilizada.</div>
+        </div>
+
+        <div class="card vig">
+            <div class="avatar">LC</div>
+            <div class="name">Laura Chen</div>
+            <div class="role">Vigilante de Mercado</div>
+            <div class="desc">10 anos rastreando herramientas. Busca si alguien ya hizo el 80% de lo que construimos. Sin piedad con el coste hundido.</div>
+        </div>
+    </div>
+
+    <!-- Proyectos de ejemplo -->
+    <div class="projects-section">
+        <div class="connector"><div class="line"></div></div>
+        <div class="projects-label">Tus Proyectos</div>
+        <div class="projects">
+            <div class="project">
+                <div class="pname">mi-saas <span class="badge priority">Prioridad</span></div>
+                <div class="pstatus">SaaS de gestion de inventario — MVP listo, buscando clientes</div>
+            </div>
+            <div class="project">
+                <div class="pname">app-fitness <span class="badge active">Activo</span></div>
+                <div class="pstatus">App de tracking de rutinas — En desarrollo (70%)</div>
+            </div>
+            <div class="project">
+                <div class="pname">consultoria-web <span class="badge active">Activo</span></div>
+                <div class="pstatus">Servicio freelance para PYMEs — 2 clientes activos</div>
+            </div>
+        </div>
+    </div>
+
+    <footer>Mi Consejo Asesor — Template open source</footer>
+
+</body>
+</html>
